@@ -1,8 +1,50 @@
 # Changelog
 
+## v0.5.0 — 2026-12-07
+
+| tool | from | to |
+|------|------|----|
+| alpine | 3.24 | 3.25 |
+| postgresql-client | 18.7 | 19.0 |
+| aws-cli | 2.34.63 | 2.40.2 |
+| zlib | 1.3.2 | 1.4 |
+
+The Alpine base moves to 3.25, bringing aws-cli 2.40.2, zlib 1.4, and a PostgreSQL client major bump from 18 to 19. The image now ships psql, pg_dump and pg_restore 19.0; dumps produced by the 19 client may not be readable by older client versions, so validate dump and restore compatibility before rollout.
+
 The newest `## vX.Y.Z` heading below is the version this repository publishes — the
 release workflow reads it from this file. Entries are written by the monthly release
 agent (`.github/workflows/release.yml`).
+
+
+### Fixed
+
+- **busybox** 1.37.0-r31 — 1 High: CVE-2026-140044
+- **busybox-binsh** 1.37.0-r31 — 1 High: CVE-2026-140044
+- **cryptography** 47.0.0 — 5 High: CVE-2026-69247, CVE-2026-69249, GHSA-537c-gmf6-5ccf, GHSA-g6cj-pr64-35w5, GHSA-jwv3-5hgf-82ww
+- **libcrypto3** 3.5.9-r0 — 9 High: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692
+- **libssl3** 3.5.9-r0 — 9 High: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692
+- **openssl** 3.5.9-r0 — 9 High: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692
+- **py3-cryptography** 47.0.0-r0 — 2 High: CVE-2026-69247, CVE-2026-69249
+- **sqlite-libs** 3.53.4-r0 — 3 High: CVE-2026-119373, CVE-2026-119374, CVE-2026-119379
+- **ssl_client** 1.37.0-r31 — 1 High: CVE-2026-140044
+- **urllib3** 2.7.0 — 2 High: GHSA-8988-9cw3-xx77, GHSA-vxq7-64xx-v4gw
+
+### Contents
+
+| tool | version |
+|------|---------|
+| alpine | 3.25.0 |
+| psql | 19.0 |
+| pg_dump | 19.0 |
+| pg_restore | 19.0 |
+| pg_dumpall | 19.0 |
+| aws-cli | 2.40.2 |
+| bash | 5.3.9 |
+| coreutils | 9.11 |
+| python3 | 3.14.10 |
+| musl | 1.2.6-r7 |
+| openssl | 3.5.10-r0 |
+| ca-certificates | 20261020-r0 |
 
 ## v0.4.0 — 2026-11-16
 
